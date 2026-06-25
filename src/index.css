@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07060f;
+  --bg-2: #0c0a1a;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --neon-blue: #3b82f6;
+  --neon-violet: #8b5cf6;
+  --neon-cyan: #22d3ee;
+  --neon-pink: #ec4899;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #e6e8f0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient animated background */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(55% 45% at 85% 15%, rgba(236, 72, 153, 0.14), transparent 60%),
+    radial-gradient(60% 60% at 50% 100%, rgba(34, 211, 238, 0.12), transparent 60%),
+    linear-gradient(180deg, #07060f 0%, #0a0816 100%);
+}
+
+.app-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(80% 70% at 50% 0%, black 40%, transparent 90%);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 0%, black 40%, transparent 90%);
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+code, pre, .mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Glass surface */
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.text-gradient {
+  background: linear-gradient(110deg, #60a5fa 0%, #a78bfa 45%, #f0abfc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(110deg, #22d3ee 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.glow-blue { box-shadow: 0 0 0 1px rgba(59,130,246,0.4), 0 8px 40px -8px rgba(59,130,246,0.55); }
+.glow-violet { box-shadow: 0 0 0 1px rgba(139,92,246,0.4), 0 8px 40px -8px rgba(139,92,246,0.55); }
+.glow-soft { box-shadow: 0 10px 50px -12px rgba(99, 102, 241, 0.45); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(139,92,246,0.5), rgba(59,130,246,0.5));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(139,92,246,0.8), rgba(59,130,246,0.8)); background-clip: padding-box; }
+
+::selection { background: rgba(139, 92, 246, 0.4); color: #fff; }
+
+/* Animations */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+.animate-pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.2s infinite;
+}
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spinSlow 14s linear infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret::after {
+  content: "▋";
+  margin-left: 1px;
+  animation: blink 1.1s steps(1) infinite;
+  color: #22d3ee;
+}
+
+/* CodeMirror tweaks */
+.cm-editor { height: 100%; }
+.cm-editor .cm-scroller { font-family: "JetBrains Mono", monospace !important; font-size: 13.5px; line-height: 1.6; }
+.cm-editor.cm-focused { outline: none !important; }
+.cm-gutters { background: transparent !important; border-right: 1px solid rgba(255,255,255,0.06) !important; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
